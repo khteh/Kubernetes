@@ -14,6 +14,7 @@ spec:
     # 2	    Redis pods only	16379	Only Redis pods may connect to 16379  
     - ports:                 # clients: unchanged
         - port: {{ .Values.client.port }}
+        # If Redis pods also expose a metrics port (e.g. 9121), add it to this rule.
     - from:                  # cluster bus: Redis pods only
         - podSelector:
             matchLabels:
