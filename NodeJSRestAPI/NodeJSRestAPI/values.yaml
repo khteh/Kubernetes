@@ -74,7 +74,7 @@ service:
   grpcPortName: grpc
   protocol: TCP
   targetPort: https
-  grpcTargetPort: https
+  grpcTargetPort: grpc
   nodePort: 31004
   grpcNodePort: 31005
   sessionAffinity: ClientIP
