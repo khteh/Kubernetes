@@ -69,10 +69,14 @@ service:
   type: ClusterIP
   # This sets the ports more information can be found here: https://kubernetes.io/docs/concepts/services-networking/service/#field-spec-ports
   port: 443
+  grpc: 444
   portName: https
+  grpcPortName: grpc
   protocol: TCP
   targetPort: https
+  grpcTargetPort: https
   nodePort: 31004
+  grpcNodePort: 31005
   sessionAffinity: ClientIP
   sessionAffinityConfig:
     clientIP:

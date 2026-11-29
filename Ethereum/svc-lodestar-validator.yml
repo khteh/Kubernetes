@@ -40,12 +40,12 @@ spec:
       protocol: TCP
       port: 9000
       targetPort: lodestar-tcp
-      nodePort: 31009
+      nodePort: 31010
     - name: lodestar-udp
       protocol: UDP
       port: 9000
       targetPort: lodestar-udp
-      nodePort: 31010
+      nodePort: 31011
   type: NodePort
   selector:
     component: lodestar

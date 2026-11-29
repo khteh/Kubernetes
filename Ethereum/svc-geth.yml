@@ -56,12 +56,12 @@ spec:
       protocol: TCP
       port: 8545
       targetPort: gethrpc
-      nodePort: 31005
+      nodePort: 31006
     - name: gethdiscovery
       protocol: UDP
       port: 30303
       targetPort: gethdiscovery
-      nodePort: 31006
+      nodePort: 31007
   type: NodePort
   selector:
     component: execution

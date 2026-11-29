@@ -8,9 +8,13 @@ metadata:
 spec:
   ports:
     - port: {{ .Values.service.port }}
+      name: {{ .Values.service.portName }}
       targetPort: {{ .Values.service.targetPort }}
       protocol: {{ .Values.service.protocol }}
-      name: {{ .Values.service.portName }}
+    - port: {{ .Values.service.grpc }}
+      name: {{ .Values.service.grpcPortName }}
+      targetPort: {{ .Values.service.grpcTargetPort }}
+      protocol: {{ .Values.service.protocol }}
   clusterIP: None
   selector:
     app: {{ .Values.applicationName }}
@@ -32,10 +36,15 @@ spec:
   type: NodePort
   ports:
     - port: {{ .Values.service.port }}
+      name: {{ .Values.service.portName }}
       targetPort: {{ .Values.service.targetPort }}
       protocol: {{ .Values.service.protocol }}
-      name: {{ .Values.service.portName }}
       nodePort: {{ .Values.service.nodePort }}
+    - port: {{ .Values.service.grpc }}
+      name: {{ .Values.service.grpcPortName }}
+      targetPort: {{ .Values.service.grpcTargetPort }}
+      protocol: {{ .Values.service.protocol }}
+      nodePort: {{ .Values.service.grpcNodePort }}
   selector:
     app: {{ .Values.applicationName }}
     component: {{ .Values.componentName }}

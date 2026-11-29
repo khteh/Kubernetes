@@ -34,6 +34,11 @@ spec:
       port: 443
       targetPort: https
       nodePort: 31004
+    - name: grpc
+      protocol: TCP
+      port: 444
+      targetPort: grpc
+      nodePort: 31005
   type: NodePort
   selector:
     app: nodejsrestapi

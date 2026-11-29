@@ -64,6 +64,9 @@ spec:
             - containerPort: 443
               name: https
               protocol: TCP
+            - containerPort: 444
+              name: grpc
+              protocol: TCP
           startupProbe: # failureThreshold * periodSeconds long enough to cover the worst case startup time
             httpGet:
               path: /health/ready

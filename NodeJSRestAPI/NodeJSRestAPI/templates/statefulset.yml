@@ -59,6 +59,9 @@ spec:
         - containerPort: {{ .Values.service.port }}
           name: {{ .Values.service.portName }}
           protocol: {{ .Values.service.protocol }}
+        - containerPort: {{ .Values.service.grpc }}
+          name: {{ .Values.service.grpcPortName }}
+          protocol: {{ .Values.service.protocol }}
         {{- with .Values.startupProbe }}
         startupProbe:
           {{- toYaml . | nindent 10 }}
