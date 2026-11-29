@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ .Values.networkPolicyName }}
+spec:
+  podSelector:
+    matchLabels:
+      component: {{ .Values.componentName }}
+      app: {{ .Values.applicationName }}
+  policyTypes: [Ingress]
+  ingress:
+    # Rule	from	          ports	Meaning
+    # 1	    (not set)	      6379	Any source may connect to 6379
+    # 2	    Redis pods only	16379	Only Redis pods may connect to 16379  
+    - ports:                 # clients: unchanged
+        - port: {{ .Values.client.port }}
+    - from:                  # cluster bus: Redis pods only
+        - podSelector:
+            matchLabels:
+              component: {{ .Values.componentName }}
+              app: {{ .Values.applicationName }}
+      ports:
+        - port: {{ .Values.gossip.port }}

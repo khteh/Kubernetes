@@ -4,6 +4,7 @@
 applicationName: redis-cluster
 componentName: redis
 serviceName: svc-redis-cluster
+networkPolicyName: np-redis-cluster
 initJobName: redis-cluster-init
 podManagementPolicy: Parallel
 updateStrategy: RollingUpdate
@@ -15,7 +16,7 @@ image:
   application:
     repository: redis
     # This sets the pull policy for images.
-    pullPolicy: IfNotPresent
+    pullPolicy: Always
     # Overrides the image tag whose default is the chart appVersion.
     tag: "latest"
   initJob:
@@ -81,6 +82,10 @@ service:
     clientIP:
       timeoutSeconds: 1800
 
+networkPolicy:
+  ingress:
+    ports:
+      - 6379
 # This block is for setting up the ingress for more information can be found here: https://kubernetes.io/docs/concepts/services-networking/ingress/
 ingress:
   enabled: false
