@@ -168,6 +168,7 @@ statefulset.apps/nodejsrestapi          2/2     105s
 statefulset.apps/pythonrestapi          2/2     49m
 statefulset.apps/ollama                 2/2     19m
 statefulset.apps/rabbitmq-server        3/3     2d3h
+statefulset.apps/ragagent               2/2     8d
 statefulset.apps/redis-cluster          6/6     14d
 statefulset.apps/critical-subscriber    1/1     58m
 statefulset.apps/kern-subscriber        1/1     58m
@@ -181,8 +182,10 @@ job.batch/rabbitmq-publisher-job-29670330   Complete   1/1           11s        
 job.batch/rabbitmq-publisher-job-29670335   Complete   1/1           10s        4m41s
 
 NAME                                                       REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
-horizontalpodautoscaler.autoscaling/hpa-aspnetcorewebapi   StatefulSet/aspnetcorewebapi   cpu: 1%/75%   2         5         2          6h
-horizontalpodautoscaler.autoscaling/hpa-ragagent           StatefulSet/ragagent           cpu: 2%/75%   2         5         2          36m
+horizontalpodautoscaler.autoscaling/hpa-aspnetcorewebapi   StatefulSet/aspnetcorewebapi   cpu: 1%/75%   2         5         2          75m
+horizontalpodautoscaler.autoscaling/hpa-nodejsrestapi      StatefulSet/nodejsrestapi      cpu: 0%/75%   2         5         2          2d5h
+horizontalpodautoscaler.autoscaling/hpa-pythonrestapi      StatefulSet/pythonrestapi      cpu: 2%/75%   2         5         2          7d22h
+horizontalpodautoscaler.autoscaling/hpa-ragagent           StatefulSet/ragagent           cpu: 1%/75%   2         5         2          8d
 ```
 
 # Redis Cluster:
@@ -429,12 +432,11 @@ Interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
 
 ```
 $ k get hpa
-NAME                   REFERENCE                      TARGETS         MINPODS   MAXPODS   REPLICAS   AGE
-hpa-asgivideoservice   StatefulSet/asgivideoservice   <unknown>/10k   2         5         2          127m
-hpa-aspnetcorewebapi   StatefulSet/aspnetcorewebapi   <unknown>/10k   2         5         2          57m
-kibana-hpa             StatefulSet/kibana             11%/75%         2         5         2          20s
-restapi-hpa            StatefulSet/restapi            1%/75%          2         5         2          22m
-rabbitmq-hpa           StatefulSet/rabbitmq           41%/75%         3         6         3          4d5h
+NAME                   REFERENCE                      TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+hpa-aspnetcorewebapi   StatefulSet/aspnetcorewebapi   cpu: 1%/75%   2         5         2          78m
+hpa-nodejsrestapi      StatefulSet/nodejsrestapi      cpu: 0%/75%   2         5         2          2d5h
+hpa-pythonrestapi      StatefulSet/pythonrestapi      cpu: 2%/75%   2         5         2          7d22h
+hpa-ragagent           StatefulSet/ragagent           cpu: 1%/75%   2         5         2          8d
 ```
 
 # Manifest validation
