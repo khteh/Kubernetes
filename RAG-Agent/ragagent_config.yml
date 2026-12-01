@@ -12,6 +12,7 @@ data:
         "SECRET_KEY": "RAGAgent",
         "SQLALCHEMY_TRACK_MODIFICATIONS": false,
         "DB_HOST": "svc-postgresql",
+        "DB_PORT": 5432,
         "DB_DATABASE": "Langchain",
         "DB_MAX_CONNECTIONS": 5,
         "EMBEDDING_MODEL": "embeddinggemma",
