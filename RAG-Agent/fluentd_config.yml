@@ -124,7 +124,10 @@ data:
       backend_library geoip2_c
 
       # Set adding field with placeholder (more than one settings are required.)
-     <record>
+      <record>
+        location_properties '{ "lat" : ${location.latitude["IP"]}, "lon" : ${location.longitude["IP"]} }'
+        location_string     ${location.latitude["IP"]},${location.longitude["IP"]}
+        location_array      '[${location.longitude["IP"]},${location.latitude["IP"]}]'
         city            ${city.names.en["IP"]}
         latitude        ${location.latitude["IP"]}
         longitude       ${location.longitude["IP"]}
@@ -133,9 +136,6 @@ data:
         postal_code     ${postal.code["IP"]}
         region_code     ${subdivisions.0.iso_code["IP"]}
         region_name     ${subdivisions.0.names.en["IP"]}
-        location_properties '{ "lat" : ${location.latitude["IP"]}, "lon" : ${location.longitude["IP"]} }'
-        location_string     ${location.latitude["IP"]},${location.longitude["IP"]}
-        location_array      '[${location.longitude["IP"]},${location.latitude["IP"]}]'
       </record>      
       # To avoid get stacktrace error with `[null, null]` array for elasticsearch.
       skip_adding_null_record  true
