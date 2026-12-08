@@ -67,9 +67,19 @@ data:
       </parse>
     </filter>
     <filter aspnetcore>
+      @type record_transformer
+      enable_ruby true
+      <record>
+        # If a record has both IP and ip, the geoip filter uses IP, and the record keeps both fields as they were. If it has none of them, it gets "IP": null. 
+        # The lookup then gives null values as before, without a warning, or adds none of the fields with skip_adding_null_record true
+        IP ${record["IP"] || record["ip"] || record["Ip"] || record["iP"]}
+      </record>
+    </filter>    
+    <filter aspnetcore>
       @type geoip
       # Specify one or more geoip lookup field which has ip address (default: host)
-      geoip_lookup_keys IP
+      # https://github.com/y-ken/fluent-plugin-geoip#tips-values-that-are-not-found
+      geoip_lookup_keys ip
 
       # Specify optional geoip database (using bundled GeoLiteCity databse by default)
       # geoip_database    "/path/to/your/GeoIPCity.dat"
@@ -92,6 +102,7 @@ data:
         region_code     ${subdivisions.0.iso_code["IP"]}
         region_name     ${subdivisions.0.names.en["IP"]}
       </record>      
+
       # To avoid get stacktrace error with `[null, null]` array for elasticsearch.
       skip_adding_null_record  true
       # Set @log_level (default: warn)
